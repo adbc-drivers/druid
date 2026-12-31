@@ -36,16 +36,16 @@ python = ">=3.14.3,<3.15"
 adbc-drivers-dev = { git = "https://github.com/adbc-drivers/dev" }
 
 [target.linux-64.pypi-dependencies]
-adbc-drivers-validation = { git = "https://github.com/adbc-drivers/validation" }
+adbc-drivers-validation = { git = "https://github.com/adbc-drivers/validation", rev = "392608be1108e49e5e1cd0645295956444224651" }
 
 [target.osx-arm64.pypi-dependencies]
-adbc-drivers-validation = { git = "https://github.com/adbc-drivers/validation" }
+adbc-drivers-validation = { git = "https://github.com/adbc-drivers/validation", rev = "392608be1108e49e5e1cd0645295956444224651" }
 
 [target.win-64.pypi-dependencies]
-adbc-drivers-validation = { git = "https://github.com/adbc-drivers/validation" }
+adbc-drivers-validation = { git = "https://github.com/adbc-drivers/validation", rev = "392608be1108e49e5e1cd0645295956444224651" }
 
 [target.linux-aarch64.pypi-dependencies]
-adbc-drivers-validation = { git = "https://github.com/adbc-drivers/validation" }
+adbc-drivers-validation = { git = "https://github.com/adbc-drivers/validation", rev = "392608be1108e49e5e1cd0645295956444224651" }
 
 # We only support make and ci/test_package.py, not validation (as PyArrow is not available)
 [target.win-arm64.pypi-dependencies]

@@ -37,7 +37,6 @@ class DruidQuirks(model.DriverQuirks):
         get_objects_constraints_unique=False,
         select_fixture_setup=False,
         statement_bind=True,
-        statement_bind_test_mode="select",
         statement_bulk_ingest=False,
         statement_bulk_ingest_catalog=False,
         statement_bulk_ingest_schema=False,
@@ -65,6 +64,12 @@ class DruidQuirks(model.DriverQuirks):
 
     def split_statement(self, statement: str) -> list[str]:
         return quirks.split_statement(statement, dialect=self.name)
+
+    def bind_select_query(self, query: model.Query) -> str:
+        # Druid rejects a bare DATE parameter as an illegal dynamic parameter.
+        if query.name == "type/bind/date":
+            return "SELECT CAST(? AS DATE)"
+        return super().bind_select_query(query)
 
 
 @functools.cache
