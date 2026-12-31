@@ -24,6 +24,19 @@ from .druid import get_quirks
 
 
 class TestQuery(BaseTestQuery):
+    def test_query(self, driver, conn, query, query_setup) -> None:
+        if query.name.startswith("type/bind/"):
+            pytest.skip("Druid does not support parameterized INSERT")
+        super().test_query(driver, conn, query, query_setup)
+
+    @pytest.mark.skip(reason="Druid does not support parameterized INSERT")
+    def test_query_bind_dictionary(self, driver, conn, query) -> None:
+        pass
+
+    @pytest.mark.skip(reason="Druid does not support parameterized INSERT")
+    def test_query_bind_stream(self, driver, conn, query) -> None:
+        pass
+
     @pytest.mark.xfail(
         strict=True, reason="Druid driver only supports one bound parameter row"
     )
@@ -35,10 +48,12 @@ class TestQuery(BaseTestQuery):
             pytest.param(2, True, id="multiple_batches_with_empty"),
         ],
     )
-    def test_query_bind_stream(
+    def test_query_bind_select_stream(
         self, driver, conn, query, batch_size, empty_batches
     ) -> None:
-        super().test_query_bind_stream(driver, conn, query, batch_size, empty_batches)
+        super().test_query_bind_select_stream(
+            driver, conn, query, batch_size, empty_batches
+        )
 
 
 def pytest_generate_tests(metafunc) -> None:
